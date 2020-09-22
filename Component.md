@@ -8,12 +8,14 @@ Component names require a dash to be used in them; they **cannot** be single wor
 
 ## Example
 
-Import the component creator function together with a renderer and `html` [template literal tag](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals#Tagged_templates) into your Javascript file:
+Import the `createComponent` function together with a renderer function and `html` [template literal tag](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals#Tagged_templates) into your Javascript file:
 
 **my-component.js**
 
 ```js
 import { createComponent } from 'https://unpkg.com/ficusjs?module'
+
+// import the renderer and html tagged template literal from the lit-html library
 import { render as renderer, html } from 'https://unpkg.com/lit-html?module'
 
 createComponent('my-component', {
@@ -125,8 +127,6 @@ const exampleComponentInstance = document.querySelector('example-component')
 exampleComponentInstance.className = 'another-value'
 ```
 
-Properties can also be set in HTML templates - see [Rendering - bind to properties](#bind-to-properties)
-
 ## State
 
 You can have reactive internal state by using the `state` property of your config object to set initial state. Every time a value of your `state` is updated, your component will re-render.
@@ -185,10 +185,23 @@ render () {
 
 ## Methods
 
-It is common to be able to call a method and perform an action. To achieve this, you can define methods when creating your component:
+It is common to be able to call a method and perform an action. To achieve this, you can define methods when creating your component.
+Methods are functions that can be defined anywhere in the component definition object.
 
 ```js
 createComponent('example-component', {
+  renderer,
+  props: {
+    name: {
+      type: String
+    },
+    family: {
+      type: String
+    },
+    title: {
+      type: String
+    }
+  },
   formatName (name, family, title) {
     return `${title} ${name} ${family}`
   },
@@ -206,7 +219,7 @@ createComponent('example-component', {
 })
 ```
 
-Methods can be used anywhere in your component - inside getters or rendering.
+Methods are available anywhere in your component - inside getters or rendering. They are bound to the component instance.
 
 ## Lifecycle hooks
 
