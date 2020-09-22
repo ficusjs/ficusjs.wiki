@@ -32,9 +32,3 @@ The following builds are available.
 - [Component](https://github.com/ducksoupdev/ficusjs/wiki/Component)
 - [Event](https://github.com/ducksoupdev/ficusjs/wiki/Event)
 - [Store](https://github.com/ducksoupdev/ficusjs/wiki/Store)
-
-## Browser support
-
-The framework is for modern browsers - those supporting the ES2015+ Javascript language.
-
-https://caniuse.com/#feat=es6-module
