@@ -1,9 +1,9 @@
 Welcome to the ficusjs documentation!
 
-- [Getting started](https://github.com/ducksoupdev/ficusjs/wiki/GettingStarted)
-- [Going buildless](https://github.com/ducksoupdev/ficusjs/wiki/Buildless)
-- [Legacy browsers](legacy-browsers.md)
+- [Getting started](https://github.com/ducksoupdev/ficusjs/wiki/Getting-started)
+- [Going buildless](https://github.com/ducksoupdev/ficusjs/wiki/Going-buildless)
+- [Legacy browsers](https://github.com/ducksoupdev/ficusjs/wiki/Legacy-browsers)
 - Features
-  - [Component](component.md)
-  - [Store](store.md)
-  - [Event](event.md)
+  - [Component](https://github.com/ducksoupdev/ficusjs/wiki/Component)
+  - [Store](https://github.com/ducksoupdev/ficusjs/wiki/Store)
+  - [Event](https://github.com/ducksoupdev/ficusjs/wiki/Event)
