@@ -1,5 +1,6 @@
 Welcome to the ficusjs documentation!
 
+- [About](https://github.com/ducksoupdev/ficusjs/wiki/About)
 - [Getting started](https://github.com/ducksoupdev/ficusjs/wiki/Getting-started)
 - [Installation](https://github.com/ducksoupdev/ficusjs/wiki/Installation)
 - [Browser support](https://github.com/ducksoupdev/ficusjs/wiki/Browser-support)
