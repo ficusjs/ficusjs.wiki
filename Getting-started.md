@@ -17,10 +17,12 @@ createComponent('hello-world', {
     window.alert('Hello to you!')
   },
   render () {
-    return html`<div>
-<p>Test component</p>
-<button type="button" @click="${this.handleClick}">Click me!</button>
-</div>`
+    return html`
+      <div>
+        <p>Test component</p>
+        <button type="button" @click="${this.handleClick}">Click me!</button>
+      </div>
+    `
   }
 })
 </script>
