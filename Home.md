@@ -1,6 +1,7 @@
 Welcome to the ficusjs documentation!
 
 - [Getting started](https://github.com/ducksoupdev/ficusjs/wiki/Getting-started)
+- [Installation](https://github.com/ducksoupdev/ficusjs/wiki/Installation)
 - [Going buildless](https://github.com/ducksoupdev/ficusjs/wiki/Going-buildless)
 - [Legacy browsers](https://github.com/ducksoupdev/ficusjs/wiki/Legacy-browsers)
 - Features
