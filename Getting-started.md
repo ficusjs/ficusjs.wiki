@@ -14,10 +14,7 @@ import { createComponent } from 'https://unpkg.com/ficusjs?module'
 createComponent('hello-world', {
   renderer,
   handleClick (e) {
-    window.alert('You clicked!')
-  },
-  mounted () {
-    console.log('has mounted')
+    window.alert('Hello to you!')
   },
   render () {
     return html`<div>
