@@ -1,5 +1,3 @@
-# Modules
-
 Components by nature should be re-used.
 This is easy when the component will only be used within a single application.
 How can you write a component once and use it in multiple applications?
