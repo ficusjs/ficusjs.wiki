@@ -8,7 +8,7 @@ By packaging your components into a module, it can be imported into other applic
 
 ## Consuming a module
 
-The follow example shows how to consume a module from a shared library.
+The following example shows how to consume a module from a shared library.
 
 ```js
 // import the required FicusJS functions
