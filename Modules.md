@@ -65,10 +65,10 @@ When using the all features build `dist/index.js`, the `object` argument will co
 | Property | Type | Description |
 | --- | --- | --- |
 | `createComponent` | `function` | The `createComponent` function |
-| `createEvents` | `function` | The `createEvents` function |
+| `createEventBus` | `function` | The `createEventBus` function |
 | `createPersist` | `function` | The `createPersist` function |
 | `createStore` | `function` | The `createStore` function |
-| `getEvents` | `function` | The `getEvents` function |
+| `getEventBus` | `function` | The `getEventBus` function |
 | `getStore` | `function` | The `getStore` function |
 | `use` | `function` | The `use` for loading modules internally |
 
@@ -77,7 +77,7 @@ The module will be created using the provided `object` argument.
 ```js
 // Export a module object that is invoked by the `use` function
 export const module = {
-  create ({ createComponent, createEvents, createPersist, createStore, getEvents, getStore, use }) {
+  create ({ createComponent, createEventBus, createPersist, createStore, getEventBus, getStore, use }) {
     // create components, stores or events here
   }
 }
