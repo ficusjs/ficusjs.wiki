@@ -74,7 +74,7 @@ The following properties can be used when creating components:
 | `updated` |  | `function` | Invoked when the component is moved or reconnected to the DOM. This may trigger before the components contents have been fully rendered |
 | `removed` |  | `function` | Invoked each time the component is disconnected from the DOM |
 | `store` |  | `object` | A store instance or object of store instances. Subscription to store changes are handled automatically within the component |
-| `events` |  | `object` | An events instance. Subscriptions based on lifecycle hooks are automatically handled within the component |
+| `events` |  | `object` | An event bus instance. Subscriptions based on lifecycle hooks are automatically handled within the component |
 
 ## Root definition
 
