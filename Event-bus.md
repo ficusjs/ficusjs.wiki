@@ -6,12 +6,12 @@ For communication between components without triggering a re-render, the event b
 
 ## Example
 
-Import the `createEvents` function into your Javascript main file:
+Import the `createEventBus` function into your Javascript main file:
 
 **main.js**
 
 ```js
-import { createEvents } from 'https://unpkg.com/ficusjs?module'
+import { createEventBus } from 'https://unpkg.com/ficusjs?module'
 ```
 
 Create a new event bus instance:
@@ -19,32 +19,32 @@ Create a new event bus instance:
 **main.js**
 
 ```js
-const events = createEvents()
+const eventBus = createEventBus()
 ```
 
-## `createEvents` function
+## `createEventBus` function
 
-Once you have created your events instance using `createEvents`, simply pass it to each component:
+Once you have created your events instance using `createEventBus`, simply pass it to each component:
 
 ```js
 // A new component
 createComponent('my-component', {
-  events,
+  eventBus,
   ...
 })
 ```
 
-## `getEvents` function
+## `getEventBus` function
 
-The `getEvents` function is a quick way to retrieve the events instance.
+The `getEventBus` function is a quick way to retrieve the events instance.
 
 ```js
 // import the function
-import { getEvents } from 'https://unpkg.com/ficusjs?module'
+import { getEventBus } from 'https://unpkg.com/ficusjs?module'
 
 // use it within a component
 createComponent('my-component', {
-  events: getEvents(),
+  eventBus: getEventBus(),
   ...
 })
 ```
@@ -55,7 +55,7 @@ To be notified when a particular event will be published, use the `subscribe` me
 This method returns a function which can be invoked later for unsubscription.
 
 ```js
-const unsubscribe = events.subscribe('myTopic', data => {
+const unsubscribe = eventBus.subscribe('myTopic', data => {
   // handle the event with the data passed
 })
 
@@ -68,7 +68,7 @@ unsubscribe()
 When you want to notify subscribers, you need to `publish` an event:
 
 ```js
-events.publish('myTopic', data)
+eventBus.publish('myTopic', data)
 ```
 
 ## Creating components with events
@@ -80,12 +80,12 @@ You need to provide the initial topic subscription and then once established, su
 will be handled automatically when the component fires the removed or updated lifecycle hook.
 
 ```js
-const events = createEvents()
+const eventBus = createEventBus()
 
 // A new component
 createComponent('my-component', {
   renderer,
-  events,
+  eventBus,
   handleEvent (data) {
     /* handle event here */
   },
