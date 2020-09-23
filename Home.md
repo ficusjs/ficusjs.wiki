@@ -9,4 +9,4 @@ Welcome to the ficusjs documentation!
 - Features
   - [Component](https://github.com/ducksoupdev/ficusjs/wiki/Component)
   - [Store](https://github.com/ducksoupdev/ficusjs/wiki/Store)
-  - [Event bus](https://github.com/ducksoupdev/ficusjs/wiki/Event)
+  - [Event bus](https://github.com/ducksoupdev/ficusjs/wiki/Event-bus)
