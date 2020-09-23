@@ -54,8 +54,6 @@ This ensures just the definitions will be shared without the overhead of bundlin
 Modules can be minified to optimise load.
 
 A single Javascript file exports a named object `module` exposing a `create` method.
-This file will be imported when the module consumed.
-
 The shared module `create` method will be invoked by the `use` function in the context of the running application and is passed a single `object` argument.
 
 It is the responsibility of the `create` method to use the `object` argument to create components, stores or events (anything required by the module).
