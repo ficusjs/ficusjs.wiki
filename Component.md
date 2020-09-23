@@ -74,7 +74,7 @@ The following properties can be used when creating components:
 | `updated` |  | `function` | Invoked when the component is moved or reconnected to the DOM. This may trigger before the components contents have been fully rendered |
 | `removed` |  | `function` | Invoked each time the component is disconnected from the DOM |
 | `store` |  | `object` | A store instance or object of store instances. Subscription to store changes are handled automatically within the component |
-| `events` |  | `object` | An event bus instance. Subscriptions based on lifecycle hooks are automatically handled within the component |
+| `eventBus` |  | `object` | An event bus instance. Subscriptions based on lifecycle hooks are automatically handled within the component |
 
 ## Root definition
 
@@ -228,6 +228,9 @@ Methods are available anywhere in your component - inside getters or rendering. 
 
 There are several lifecycle hooks that you can provide when defining a component.
 
+The automatic handling of subscription/unsubscription happens when stores and event bus exists on a component.
+This prevents events or callbacks from triggering when a component disconnects and reconnects to the DOM.
+
 ### `created` function
 
 The `created` hook will be invoked when the component has been created and before it is connected to the DOM.
@@ -297,16 +300,16 @@ The method accepts a `store` argument which can be a single store instance or ob
 }
 ```
 
-### `setEvents` method
+### `setEventBus` method
 
-The `setEvents` method can be called when an instance needs to be set after the component has initialised.
-The method accepts an `events` argument which is a single event instance.
+The `setEventBus` method can be called when an instance needs to be set after the component has initialised.
+The method accepts an `eventBus` argument which is a single event instance.
 
 ```js
 {
   mounted () {
-    const events = getEventsSomehow()
-    this.setEvents(events)
+    const eventBus = getEventBus()
+    this.setEventBus(eventBus)
   }
 }
 ```
