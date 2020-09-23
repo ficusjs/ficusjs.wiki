@@ -68,10 +68,13 @@ The following properties can be used when creating components:
 | `props` |  | `object` | Describes one or more property definitions - these are attributes and instance properties that can be set when using the component |
 | `computed` |  | `object` | Contains one or more getters (functions that act like properties) that are useful when rendering |
 | `state` |  | `function` | Function that returns an `object` containing initial state. State is internal variables in the component |
+| `*` |  | `function` | Functions that are useful in performing actions and logic |
 | `created` |  | `function` | Invoked when the component is created and before it is connected to the DOM |
 | `mounted` |  | `function` | Invoked when the component is first connected to the DOM. This may trigger before the components contents have been fully rendered |
 | `updated` |  | `function` | Invoked when the component is moved or reconnected to the DOM. This may trigger before the components contents have been fully rendered |
 | `removed` |  | `function` | Invoked each time the component is disconnected from the DOM |
+| `store` |  | `object` | A store instance or object of store instances. Subscription to store changes are handled automatically within the component |
+| `events` |  | `object` | An events instance. Subscriptions based on lifecycle hooks are automatically handled within the component |
 
 ## Root definition
 
@@ -85,8 +88,8 @@ You can use a standard root, a closed Shadow DOM root or an open Shadow DOM root
 
 ## Props
 
-You pass props as HTML attributes on the component and then get access to them inside your component's JavaScript with `this.props`. Props are defined using camel-case but must be set as kebab-case in HTML.
-Props are observed by default which means they react to changes.
+You pass props as HTML attributes on the component and then get access to them inside your component's JavaScript with `this.props`. Props must be defined using camel-case but set as kebab-case in HTML.
+Props will be observed by default which means they react to changes.
 
 ```html
 <example-component class-name="a-class" required="true"></example-component>
@@ -127,6 +130,27 @@ const exampleComponentInstance = document.querySelector('example-component')
 exampleComponentInstance.className = 'another-value'
 ```
 
+## Computed getters
+
+Getters are functions that are used like properties in your component. They are defined with the `computed` property.
+
+They are memoized functions which means the result of the getter is cached for subsequent executions. This is useful when creating projections from large sets of data.
+Setting local state will automatically reset the computed cache.
+
+You can access getters with `this` in your component `render` function.
+
+```js
+computed: {
+  myGetter () {
+    const name = 'Andy'
+    return `Hello, I'm ${name}`
+  }
+},
+render () {
+  return html`<div>${this.get.myGetter}</div>`
+}
+```
+
 ## State
 
 You can have reactive internal state by using the `state` property of your config object to set initial state. Every time a value of your `state` is updated, your component will re-render.
@@ -159,27 +183,6 @@ If `state` is not a function, changing state in one instance would affect the st
       count: this.props.count
     }
   }
-}
-```
-
-## Getters
-
-Getters are functions that are used like properties in your component. They are defined within the `computed` property.
-
-They are memoized functions which means the result of the getter is cached for subsequent executions. This is useful when creating projections from large sets of data.
-Setting local state will automatically reset the computed cache.
-
-You can access getters with `this` in your component `render` function.
-
-```js
-computed: {
-  myGetter () {
-    const name = 'Andy'
-    return `Hello, I'm ${name}`
-  }
-},
-render () {
-  return html`<div>${this.get.myGetter}</div>`
 }
 ```
 
@@ -273,6 +276,38 @@ The `removed` hook will be invoked each time the component has been disconnected
 }
 ```
 
+## Instance methods
+
+Instance methods allow internal properties to be changed within the component itself.
+
+### `setStore` method
+
+The `setStore` method can be called when a store instance needs to be set after the component has initialised.
+The method accepts a `store` argument which can be a single store instance or object of store instances.
+
+```js
+{
+  mounted () {
+    const store = getStoreSomehow()
+    this.setStore(store)
+  }
+}
+```
+
+### `setEvents` method
+
+The `setEvents` method can be called when an instance needs to be set after the component has initialised.
+The method accepts an `events` argument which is a single event instance.
+
+```js
+{
+  mounted () {
+    const events = getEventsSomehow()
+    this.setEvents(events)
+  }
+}
+```
+
 ## Rendering
 
 When the `render` function has been called, the result will be passed to the `renderer` function for updating the DOM.
@@ -331,10 +366,8 @@ To emit and event on the component, you can call the `emit` method anywhere in y
 ```js
 // a component that emits an event (other properties omitted for brevity)
 {
-  methods: {
-    emitChangeEvent () {
-      this.emit('change', { some: 'data' })
-    }
+  emitChangeEvent () {
+    this.emit('change', { some: 'data' })
   }
 }
 
@@ -365,31 +398,22 @@ Let's say you have a `<my-page-header>` component:
 
 ```js
 html`
-  <div class="w-100">
-    <div class="page-header__content">
-      <div class="page-header__left">
-        <mosaic-icon name="${this.props.icon}"></mosaic-icon>
-        <h1 class="page-header__title">${this.props.title}</h1>
-        <mosaic-icon-button
-          class="page-header__collapse-icon"
-          icon="ellipsis"
-          collapse="page-header-collapse"
-        ></mosaic-icon-button>
-      </div>
-      <mosaic-collapse id="page-header-collapse">
-        <div class="page-header__right">${this.slots.default}</div>
-      </mosaic-collapse>
-    </div>
+<div class="page-header__content">
+  <div class="page-header__left">
+    <span class="${this.props.icon}"></span>
+    <h1 class="page-header__title">${this.props.title}</h1>
   </div>
-`;
+  <div class="page-header__right">${this.slots.default}</div>
+</div>
+`
 ```
 
 Buttons can be passed as child elements:
 
 ```html
 <my-page-header title="Expenses" icon="budget">
-  <mosaic-button>Add</mosaic-button>
-  <mosaic-button color="primary">Save</mosaic-button>
+  <button type="button" name="add">Add</button>
+  <button type="button" name="save">Save</button>
 </my-page-header>
 ```
 
@@ -401,33 +425,22 @@ Named slots can also be created in your HTML templates. Let's modify the `<my-pa
 
 ```js
 html`
-  <div class="w-100">
-    <div class="page-header__content">
-      <div class="page-header__left">
-        ${this.slots.left}
-        <mosaic-icon-button
-          class="page-header__collapse-icon"
-          icon="ellipsis"
-          collapse="page-header-collapse"
-        ></mosaic-icon-button>
-      </div>
-      <mosaic-collapse id="page-header-collapse">
-        <div class="page-header__right">${this.slots.right}</div>
-      </mosaic-collapse>
-    </div>
-  </div>
-`;
+<div class="page-header__content">
+  <div class="page-header__left">${this.slots.left}</div>
+  <div class="page-header__right">${this.slots.right}</div>
+</div>
+`
 ```
 
 ```html
 <my-page-header>
   <div slot="left">
-    <mosaic-icon name="budget"></mosaic-icon>
+    <span class="budget"></span>
     <h1>Expenses</h1>
   </div>
   <div slot="right">
-    <mosaic-button>Add</mosaic-button>
-    <mosaic-button color="primary">Save</mosaic-button>
+    <button type="button" name="add">Add</button>
+    <button type="button" name="save">Save</button>
   </div>
 </my-page-header>
 ```
