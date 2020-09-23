@@ -1,4 +1,4 @@
-Welcome to the ficusjs documentation!
+Welcome to the FicusJS documentation!
 
 - [About](https://github.com/ducksoupdev/ficusjs/wiki/About)
 - [Getting started](https://github.com/ducksoupdev/ficusjs/wiki/Getting-started)
