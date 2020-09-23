@@ -243,6 +243,7 @@ The `created` hook will be invoked when the component has been created and befor
 ### `mounted` function
 
 The `mounted` hook will be invoked when the component has been connected to the DOM. This may trigger before the components contents have been fully rendered.
+This is triggered by the custom element [`connectedCallback`](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_custom_elements) lifecycle callback.
 
 ```js
 {
@@ -255,6 +256,7 @@ The `mounted` hook will be invoked when the component has been connected to the 
 ### `updated` function
 
 The `updated` hook will be invoked each time the component has been moved or reconnected to the DOM.
+This is triggered by the custom element [`connectedCallback`](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_custom_elements) lifecycle callback.
 
 ```js
 {
@@ -267,6 +269,7 @@ The `updated` hook will be invoked each time the component has been moved or rec
 ### `removed` function
 
 The `removed` hook will be invoked each time the component has been disconnected from the document's DOM.
+This is triggered by the custom element [`disconnectedCallback`](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_custom_elements) lifecycle callback.
 
 ```js
 {
