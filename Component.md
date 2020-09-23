@@ -351,7 +351,7 @@ render () {
 
 ### Async rendering
 
-Your `render` function is synchronous by default, but you can also defer rendering until some condition has been met by returning a `Promise` that resolves an HTML template:
+Your `render` function is synchronous by default, but you can also defer rendering until some condition has been met by returning a `Promise`:
 
 ```js
 render () {
@@ -364,7 +364,7 @@ render () {
 
 ### Emitting events
 
-To emit and event on the component, you can call the `emit` method anywhere in your component:
+To emit an event on the component, you can call the `emit` method anywhere in your component:
 
 ```js
 // a component that emits an event (other properties omitted for brevity)
