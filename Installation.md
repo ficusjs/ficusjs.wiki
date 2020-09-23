@@ -28,7 +28,7 @@ FicusJS only provides ES module builds. For legacy browsers or alternative modul
 
 The following builds are available.
 
-- All (component, event and store) `dist/index.js`
+- All (component, event bus and store) `dist/index.js`
 - [Component](component.md) `dist/component.js`
 - [Event bus](event-bus.md) `dist/event.js`
 - [Store](store.md) `dist/store.js`
