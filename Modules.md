@@ -48,8 +48,10 @@ use(module)
 
 ## Creating a module
 
-A module is a set of functions for creating components, stores and events.
+A module is a set of functions for creating components, stores and/or events.
 This ensures just the definitions will be shared without the overhead of bundling the FicusJS runtime.
+
+Modules can be minified to optimise load.
 
 A single Javascript file exports a named object `module` exposing a `create` method.
 This file will be imported when the module consumed.
